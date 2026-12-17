@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Jeu {
-    private static final int TAILLE = 10;
+    private static final int TAILLE=10;
     private Carte carte;
     private Personnage personnage;
     private int numeroTour;
@@ -19,7 +19,7 @@ public class Jeu {
         carte.caseVideLaPlusProche(carte.getCase(0, 0)).setPersonnage(personnage);
     }
 
-    public void ChargerCarte(String fichier, Theme theme) {
+    public void chargerCarte(String fichier, Theme theme) {
         List<String> lignes;
         try {
             lignes = Files.readAllLines(Path.of(fichier));
@@ -48,7 +48,7 @@ public class Jeu {
                     joueurPlace = true;
                 } else if (s == symboleAnimal) {
                     c.setAnimal(theme.creerAnimal());
-                    else if (s != '.') {
+                }   else if (s != '.') {
                         Decor decor = theme.creerDecor(s);
                         if (decor != null) {
                             c.setDecor(decor);
@@ -102,15 +102,73 @@ public class Jeu {
             return true;
         }
 
-        public void faireJouerAnimaux(){
-            numeroTour
+        public boolean lancerNourriture(int index, Direction d) {
+            if (personnage.getInventaire().estVide()) {
+                return false;
+            }
+            Case derniere = null;
+            Case suivante = carte.caseVoisine(carte.caseDuPersonnage(), d);
+            while (suivante != null && suivante.estLibre() && suivante.getNourriture() == null) {
+                derniere = suivante;
+                suivante = carte.caseVoisine(suivante, d);
+            }
+            Animal touche = suivante == null ? null : suivante.getAnimal();
+            if (touche == null && derniere == null) {
+                return false;
+            }
+            Nourriture n = personnage.getInventaire().retirer(index);
+            if (touche != null) {
+                touche.manger(n, personnage);
+            } else {
+                derniere.setNourriture(n);
+            }
+            faireJouerAnimaux();
+            return true;
+        }
+        public boolean seLiberer() {
+            if (personnage.getAnimalPorte() == null) {
+                return false;
+            }
+            Case libre = carte.caseVideLaPlusProche(carte.caseDuPersonnage());
+            if (libre == null) {
+                return false;
+            }
+            libre.setAnimal(personnage.reposerAnimal());
+            faireJouerAnimaux();
+            return true;
+        }
+        public boolean interagirAnimal(boolean porter) {
+            for (Case c : carte.getVoisines(carte.caseDuPersonnage())) {
+                Animal a = c.getAnimal();
+                if (a == null) {
+                    continue;
+                }
+                if (!porter) {
+                    a.recevoirCoup();
+                } else if (a.estAmi() && personnage.getAnimalPorte() == null) {
+                    personnage.porter(a);
+                    c.setAnimal(null);
+                } else {
+                    continue;
+                }
+                faireJouerAnimaux();
+                return true;
+            }
+            return false;
+        }
+        private void faireJouerAnimaux() {
+            numeroTour++;
+            for (Animal a : new ArrayList<>(carte.getAnimaux())) {
+                a.jouerTour(carte, personnage);
+
+            }
+        }
         }
         public Carte getCarte(){
             return carte;
         }
-        public Personnage getPersonnage(){
+        public Personnage getPersonnage() {
             return personnage;
         }
-    }
 
 }
