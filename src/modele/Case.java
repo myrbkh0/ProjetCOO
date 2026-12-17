@@ -7,7 +7,7 @@ public class Case {
     private Personnage personnage = null;
     private Nourriture nourriture = null;
     private Animal animal = null;
-    
+
     public Case(int ligne, int colonne){
         this.positionX = ligne;
         this.positionY = colonne;

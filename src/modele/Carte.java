@@ -1,4 +1,71 @@
 package modele;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Carte {
+    private Case[][] cases;
+    private int nbLignes;
+    private int nbColonnes;
+    private Theme theme;
+    private List<Animal> animaux;
+
+    public Carte(int nbLignes, int nbColonnes, Theme theme) {
+        this.cases = new Case[nbLignes][nbColonnes];
+        this.nbLignes = nbLignes;
+        this.nbColonnes = nbColonnes;
+        this.theme = theme;
+        this.animaux = new ArrayList<>();
+        for (int i = 0; i < nbLignes; i++) {
+            for (int j = 0; j < nbColonnes; j++) {
+                this.cases[i][j] = new Case(i,j);
+            }
+        }
+    }
+
+    public int getNbLignes() {
+        return nbLignes;
+    }
+
+    public int getNbColonnes() {
+        return nbColonnes;
+    }
+
+    public Case getCase(int x, int y){
+        return cases[x][y];
+    }
+
+    public Case caseVoisine(Case c, Direction d){
+        return null;
+    }
+
+    public List<Case> getVoisines(Case c){
+        return null;
+    }
+
+    public Case caseVideLaPlusProche(Case c){
+        return null;
+    }
+
+    public Case caseDuPersonnage() {
+        for (int i = 0; i < nbLignes; i++) {
+            for (int j = 0; j < nbColonnes; j++) {
+                if (this.cases[i][j].getPersonnage()!=null) return this.cases[i][j];
+            }
+        }
+        return null;
+    }
+
+    public Case caseDe(Animal a) {
+        for (int i = 0; i < nbLignes; i++) {
+            for (int j = 0; j < nbColonnes; j++) {
+                if (this.cases[i][j].getAnimal()==a) return this.cases[i][j];
+            }
+        }
+        return null;
+    }
+
+    public List<Animal> getAnimaux() {
+        return animaux;
+    }
 }
