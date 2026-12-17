@@ -23,10 +23,14 @@ public class Ihm {
         do{  //gérer les erreurs de saisie (faire en sorte qu'on est bien dans l'intervalle autorisé)
             System.out.println("Choix ("+minim+" à "+maxi+") :");
             while (!scanner.hasNextInt()) { //gérer quand le joueur entre autre chose qu'un nombre
+                System.out.println("Erreur, veuillez entrer un nombre.");
                 scanner.next();
             }
             n = scanner.nextInt();
             scanner.nextLine();
+            if (n < minim || n > maxi) { // nombre hors de l'intervalle autorisé
+                System.out.println("Choix invalide.");
+            }
         } while (n < minim || n > maxi);
         return n;
     }
@@ -46,12 +50,16 @@ public class Ihm {
         System.out.println("Choisis un thème :");
         System.out.println("1. Forêt");
         System.out.println("2. Jungle");
-        return (lireEntier(1, 2) == 1) ? "Foret" : "Jungle"; //demande au joueur de taper 1 ou 2 si ==1 alors c'est Fôret sinon c'est jungle
+        return (lireEntier(1, 2) == 1) ? "Forêt" : "Jungle"; //demande au joueur de taper 1 ou 2 si ==1 alors c'est Forêt sinon c'est jungle
     }
 
     public String demanderNomFichier(){
-        System.out.println("Entre le nom du fichier de carte: ");
-        return scanner.nextLine().trim();
+        while (true) { //on peut faire un do while c'est la même chose
+            System.out.println("Entre le nom du fichier de carte :");
+            String nom = scanner.nextLine().trim();
+            if (!nom.isEmpty()) return nom;
+            System.out.println("Le nom ne peut pas être vide.");
+        }
     }
 
     public void afficherCarte (Carte carte){
@@ -89,9 +97,13 @@ public class Ihm {
     }
 
     public boolean demanderConfirmation(){
-        System.out.println("Tu confirmes ? (o/n)");
-        String r = scanner.nextLine().trim().toLowerCase();
-        return r.equals("o") || r.equals("oui");
+        while (true) { //on ne sait pas combien de fois le joueur vas se tromper
+            System.out.println("Tu confirmes ? (o/n)");
+            String r = scanner.nextLine().trim().toLowerCase(); //lire la réponse du joueur
+            if (r.equals("o") || r.equals("oui")) return true;
+            if (r.equals("n") || r.equals("non")) return false;
+            System.out.println("Réponds par o ou n."); //si le joueur à tapé autre chose (message erreur)
+        }
     }
 
 }
