@@ -14,16 +14,24 @@ public class Jungle extends Theme {
 
     @Override
     public Decor creerDecor(char symbole) {
-        return null;
+        return switch (symbole) {
+            case 'T' -> new Cocotier();
+            case 'r' -> new PetitRocher();
+            default -> null;
+        };
     }
 
     @Override
     public Nourriture creerNourriture(char symbole) {
-        return null;
+        return switch (symbole) {
+            case 'b' -> new Banane();
+            case 'C' -> new Champignon();
+            default -> null;
+        };
     }
 
     @Override
     public Animal creerAnimal() {
-        return null;
+        return new Singe();
     }
 }

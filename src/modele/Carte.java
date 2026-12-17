@@ -74,9 +74,10 @@ public class Carte {
         return null;
     }
 
-    public boolean ajouterAnimal(int ligne, int colonne, Animal a) {
+    public boolean ajouterAnimal(int ligne, int colonne) {
         Case c = getCase(ligne, colonne);
         if (c==null || !c.estLibre()) return false;
+        Animal a = theme.creerAnimal();
         c.setAnimal(a);
         animaux.add(a);
         return true;
@@ -84,5 +85,14 @@ public class Carte {
 
     public List<Animal> getAnimaux() {
         return animaux;
+    }
+
+    public void placer(int ligne, int colonne, char symbole){
+        Case c = getCase(ligne, colonne);
+        if (c==null) return;
+        Decor decor = theme.creerDecor(symbole);
+        Nourriture nourriture = theme.creerNourriture(symbole);
+        if (decor != null) c.setDecor(decor);
+        else if (nourriture != null) c.setNourriture(nourriture);
     }
 }
