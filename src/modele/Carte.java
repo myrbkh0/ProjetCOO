@@ -76,7 +76,9 @@ public class Carte {
 
     public boolean ajouterAnimal(int ligne, int colonne) {
         Case c = getCase(ligne, colonne);
-        if (c==null || !c.estLibre()) return false;
+        if(c==null || !c.estLibre()){
+            return false;
+        }
         Animal a = theme.creerAnimal();
         c.setAnimal(a);
         animaux.add(a);
@@ -92,6 +94,12 @@ public class Carte {
         if (c==null) return;
         Decor decor = theme.creerDecor(symbole);
         Nourriture nourriture = theme.creerNourriture(symbole);
+        if(symbole=='E' || symbole == 'S' && !c.estLibre()){
+            Animal a = theme.creerAnimal();
+            c.setAnimal(a);
+            animaux.add(a);
+            return ;
+        }
         if (decor != null) c.setDecor(decor);
         else if (nourriture != null) c.setNourriture(nourriture);
     }
