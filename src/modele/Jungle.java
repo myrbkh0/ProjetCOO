@@ -31,7 +31,25 @@ public class Jungle extends Theme {
     }
 
     @Override
-    public Animal creerAnimal() {
-        return new Singe();
+    public Animal creerAnimal(char symbole) {
+        return switch (symbole) {
+            case 'S' -> new Singe();
+            default -> null;
+        };
+    }
+
+    @Override
+    public char[] getSymbolesDecor() {
+        return new char[]{'T','c'};
+    }
+
+    @Override
+    public char[] getSymbolesNourriture() {
+        return new char[]{'(','C'};
+    }
+
+    @Override
+    public char[] getSymbolesAnimal() {
+        return new char[]{'S'};
     }
 }

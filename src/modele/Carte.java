@@ -4,11 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Carte {
-    private Case[][] cases;
-    private int nbLignes;
-    private int nbColonnes;
-    private Theme theme;
-    private List<Animal> animaux;
+    private final Case[][] cases;
+    private final int nbLignes;
+    private final int nbColonnes;
+    private final Theme theme;
+    private final List<Animal> animaux;
 
     public Carte(int nbLignes, int nbColonnes, Theme theme) {
         this.cases = new Case[nbLignes][nbColonnes];
@@ -74,19 +74,12 @@ public class Carte {
         return null;
     }
 
-    public boolean ajouterAnimal(int ligne, int colonne) {
-        Case c = getCase(ligne, colonne);
-        if(c==null || !c.estLibre()){
-            return false;
-        }
-        Animal a = theme.creerAnimal();
-        c.setAnimal(a);
-        animaux.add(a);
-        return true;
-    }
-
     public List<Animal> getAnimaux() {
         return animaux;
+    }
+
+    public Theme getTheme(){
+        return theme;
     }
 
     public void placer(int ligne, int colonne, char symbole){
@@ -94,13 +87,12 @@ public class Carte {
         if (c==null) return;
         Decor decor = theme.creerDecor(symbole);
         Nourriture nourriture = theme.creerNourriture(symbole);
-        if(symbole=='E' || symbole == 'S' && !c.estLibre()){
-            Animal a = theme.creerAnimal();
-            c.setAnimal(a);
-            animaux.add(a);
-            return ;
-        }
+        Animal animal = theme.creerAnimal(symbole);
         if (decor != null) c.setDecor(decor);
         else if (nourriture != null) c.setNourriture(nourriture);
+        else if (animal != null && c.estLibre()) {
+            c.setAnimal(animal);
+            animaux.add(animal);
+        }
     }
 }

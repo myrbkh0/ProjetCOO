@@ -31,7 +31,25 @@ public class Foret extends Theme {
     }
 
     @Override
-    public Animal creerAnimal() {
-        return new Ecureuil();
+    public Animal creerAnimal(char symbole) {
+        return switch (symbole) {
+            case 'E' -> new Ecureuil();
+            default -> null;
+        };
+    }
+
+    @Override
+    public char[] getSymbolesDecor() {
+        return new char[]{'A','B'};
+    }
+
+    @Override
+    public char[] getSymbolesNourriture() {
+        return new char[]{'C','G'};
+    }
+
+    @Override
+    public char[] getSymbolesAnimal() {
+        return new char[]{'E'};
     }
 }

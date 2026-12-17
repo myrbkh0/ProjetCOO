@@ -60,7 +60,7 @@ public class Ihm {
         for (int y = 0; y < carte.getNbLignes(); y++) {        // chaque ligne
             StringBuilder ligne = new StringBuilder();
             for (int x = 0; x < carte.getNbColonnes(); x++) {  // chaque colonne
-                ligne.append(symboleDe(carte.getCase(x, y)));
+                ligne.append(symboleDe(carte.getCase(y, x)));
             }
             System.out.println(ligne);
         }

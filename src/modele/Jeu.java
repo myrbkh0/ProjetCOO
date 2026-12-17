@@ -5,45 +5,78 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class Jeu {
-    private static final int TAILLE = 10;
+    private static final int NB_LIGNES = 35;
+    private static final int NB_COLONNES = 100;
+    private final Random r = new Random();
     private Carte carte;
     private Personnage personnage;
-    private int numeroTour;
 
     public void creerCarte(Theme theme) {
-        Carte carte = new Carte(TAILLE, TAILLE, theme);
-        Personnage personnage = new Personnage();
+        this.carte = new Carte(NB_LIGNES, NB_COLONNES, theme);
+        personnage = new Personnage();
         numeroTour = 0;
-        carte.caseVideLaPlusProche(carte.getCase(0, 0)).setPersonnage(personnage);
+        for (int i = 0; i < NB_LIGNES; i++){
+            for (int j = 0; j < NB_COLONNES; j++){
+                double pourcentage = r.nextDouble() * 100;
+                if (pourcentage < 12) {
+                    char[] symbolesDecor = carte.getTheme().getSymbolesDecor();
+                    carte.placer(i, j, symbolesDecor[r.nextInt(symbolesDecor.length)]);
+                } else if (pourcentage < 15) {
+                    char[] symbolesNourriture = carte.getTheme().getSymbolesNourriture();
+                    carte.placer(i, j, symbolesNourriture[r.nextInt(symbolesNourriture.length)]);
+                } else if (pourcentage < 15.3) {
+                    char[] symbolesAnimal = carte.getTheme().getSymbolesAnimal();
+                    carte.placer(i, j, symbolesAnimal[r.nextInt(symbolesAnimal.length)]);
+                }
+            }
+        }
+        Case c;
+        do {
+            c = carte.getCase(r.nextInt(NB_LIGNES), r.nextInt(NB_COLONNES));
+        }
+        while (!c.estLibre());
+        c.setPersonnage(personnage);
     }
 
     public void chargerCarte(String fichier) {
-        List<String> lignes = new ArrayList<>();
+        List<String> lignes;
         try {
             lignes = Files.readAllLines(Path.of(fichier));
 
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
-        int numLine = 0;
-        Theme theme = lignes.remove(numLine)=="F"? Foret.getInstance():Jungle.getInstance();
-        int nbl= Integer.parseInt(lignes.remove(numLine));
-        int nbcollonne = Integer.parseInt(lignes.remove(numLine));
-        Carte nouvelle = new Carte(nbl, nbcollonne,theme );
+        String lettre = lignes.remove(0);
+        Theme theme = switch (lettre) {
+            case "F" -> Foret.getInstance();
+            case "J" -> Jungle.getInstance();
+            default -> throw new IllegalArgumentException("Fichier Invalide");
+        };
+        int nbLignes = Integer.parseInt(lignes.remove(0));
+        int nbColonnes = Integer.parseInt(lignes.remove(0));
+        Carte carte = new Carte(nbLignes, nbColonnes, theme);
         Personnage joueur = new Personnage();
         boolean joueurPlace = false;
-        for (int y = 0; y < nbl; y++) {
-            for (int x = 0; x < nbcollonne; x++) {
-                char s = lignes.get(y).charAt(x);
-                nouvelle.placer(y,x,s);
+        for (int y = 0; y < lignes.size() && y < nbLignes; y++) {
+            for (int x = 0; x < nbColonnes; x++) {
+                if (x < lignes.get(y).length()) {
+                    char s = lignes.get(y).charAt(x);
+                    if (s=='@') {
+                        carte.getCase(y,x).setPersonnage(joueur);
+                        joueurPlace = true;
+                    } else {
+                        carte.placer(y,x,s);
+                    }
+                }
             }
         }
         if (!joueurPlace) {
             throw new IllegalArgumentException("Aucun personnage disponible");
         }
-        carte = nouvelle;
+        this.carte = carte;
         personnage = joueur;
         numeroTour = 0;
     }
@@ -60,26 +93,17 @@ public class Jeu {
         return true;
     }
 
-    public boolean ramasser() {
-        Case ici = carte.caseDuPersonnage();
-        List<Case> proches = new ArrayList<>();
-        proches.add(ici);
-        proches.addAll(carte.getVoisines(ici));
-        for (Case c : proches) {
-            if (c.getNourriture() != null) {
-                personnage.getInventaire().ajouter(c.getNourriture());
-                c.setNourriture(null);
-                faireJouerAnimaux();
-                return true;
-            }
-        }
-        return false;
+    public boolean ramasser(Case c) {
+        if (c==null || c.getNourriture() == null) return false;
+        personnage.getInventaire().ajouter(c.getNourriture());
+        c.setNourriture(null);
+        faireJouerAnimaux();
+        return true;
     }
 
-    public boolean poser(int index, Direction d) {
-        Case cible = carte.caseVoisine(carte.caseDuPersonnage(), d);
-        if (cible == null || !cible.estLibre() || cible.getNourriture() != null ||
-                personnage.getInventaire().estVide()) {
+    public boolean poser(int index) {
+        Case cible = carte.caseVideLaPlusProche(carte.caseDuPersonnage());
+        if (cible == null || personnage.getInventaire().estVide()) {
             return false;
         }
         cible.setNourriture(personnage.getInventaire().retirer(index));
@@ -88,60 +112,36 @@ public class Jeu {
     }
 
     public boolean lancerNourriture(int index, Direction d) {
-        if (personnage.getInventaire().estVide()) {
+        Case cible = carte.caseVoisine(carte.caseDuPersonnage(), d);
+        if (cible == null || personnage.getInventaire().estVide() || !cible.estLibre()) {
             return false;
         }
-        Case derniere = null;
-        Case suivante = carte.caseVoisine(carte.caseDuPersonnage(), d);
-        while (suivante != null && suivante.estLibre() && suivante.getNourriture() == null) {
-            derniere = suivante;
-            suivante = carte.caseVoisine(suivante, d);
-        }
-        Animal touche = suivante == null ? null : suivante.getAnimal();
-        if (touche == null && derniere == null) {
-            return false;
-        }
-        Nourriture n = personnage.getInventaire().retirer(index);
-        if (touche != null) {
-            touche.manger(n, true);
-        } else {
-            derniere.setNourriture(n);
-        }
+        cible.setNourriture(personnage.getInventaire().retirer(index));
         faireJouerAnimaux();
         return true;
     }
 
-    public boolean seLiberer() {
-        if (personnage.getAnimalPorte() == null) {
-            return false;
-        }
-        Case libre = carte.caseVideLaPlusProche(carte.caseDuPersonnage());
-        if (libre == null) {
-            return false;
-        }
-        libre.setAnimal(personnage.deposerAnimal());
+    public boolean seBattre(Animal a){
+        if (a==null) return false;
+        a.recevoirCoup();
         faireJouerAnimaux();
         return true;
     }
 
-    public boolean interagirAnimal(boolean porter) {
-        for (Case c : carte.getVoisines(carte.caseDuPersonnage())) {
-            Animal a = c.getAnimal();
-            if (a == null) {
-                continue;
-            }
-            if (!porter) {
-                a.recevoirCoup();
-            } else if (a.estAmi() && personnage.getAnimalPorte() == null) {
-                personnage.porter(a);
-                c.setAnimal(null);
-            } else {
-                continue;
-            }
-            faireJouerAnimaux();
-            return true;
+    public List<Animal> getAnimauxVoisins() {
+        List<Animal> voisins = new ArrayList<>();
+        for (Case c : carte.getVoisines(carte.caseDuPersonnage())){
+            if (c.getAnimal()!=null) voisins.add(c.getAnimal());
         }
-        return false;
+        return voisins;
+    }
+
+    public List<Case> getObjetsVoisins(){
+        List<Case> voisins = new ArrayList<>();
+        for (Case c : carte.getVoisines(carte.caseDuPersonnage())){
+            if (c.getNourriture()!=null) voisins.add(c);
+        }
+        return voisins;
     }
 
     private void faireJouerAnimaux() {
