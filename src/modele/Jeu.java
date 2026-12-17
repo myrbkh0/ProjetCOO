@@ -13,6 +13,7 @@ public class Jeu {
     private final Random r = new Random();
     private Carte carte;
     private Personnage personnage;
+    private int numeroTour = 0;
 
     public void creerCarte(Theme theme) {
         this.carte = new Carte(NB_LIGNES, NB_COLONNES, theme);

@@ -10,6 +10,11 @@ public class StrategieSinge implements StrategieAlimentation {
                 return c;
             }
         }
+        for (Case c : voisines) {
+            if (c.getNourriture() instanceof Champignon) {
+                return c;
+            }
+        }
         return null;
     }
 }
