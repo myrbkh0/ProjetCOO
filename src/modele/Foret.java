@@ -14,16 +14,24 @@ public class Foret extends Theme {
 
     @Override
     public Decor creerDecor(char symbole) {
-        return null;
+        return switch (symbole) {
+            case 'A' -> new Arbre();
+            case 'B' -> new Buisson();
+            default -> null;
+        };
     }
 
     @Override
     public Nourriture creerNourriture(char symbole) {
-        return null;
+        return switch (symbole) {
+            case 'G' -> new Gland();
+            case 'C' -> new Champignon();
+            default -> null;
+        };
     }
 
     @Override
     public Animal creerAnimal() {
-        return null;
+        return new Ecureuil();
     }
 }
