@@ -41,12 +41,12 @@ public class Controleur {
         int choix = ihm.afficherMenuDemarrage();
 
         Theme theme = ihm.demanderTheme().equalsIgnoreCase("jungle")
-                ? new Jungle()
-                : new Foret();
+                ? Jungle.getInstance()
+                 :Foret.getInstance();
 
         if (choix == CHARGER) {
             try {
-                jeu.chargerCarte(ihm.demanderNomFichier(), theme);
+                jeu.chargerCarte(ihm.demanderNomFichier());
                 return;
 
             } catch (Exception e) {
