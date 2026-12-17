@@ -3,18 +3,31 @@ package modele;
 public class Singe extends Animal {
     private int compteurNourriture;
 
-    @Override
-    public char getSymbole() {
-
+    public Singe(){
+        super('S',new StrategieSinge());
+        this.compteurNourriture = 0;
     }
 
     @Override
     public int getDureeSatiete() {
-        return ;
+        return 3;
     }
 
     @Override
-    public void manger(Nourriture n, Personnage p){
+    public void gererAmitie(boolean procheDuPersonnage){
+        if (procheDuPersonnage) {
+            compteurNourriture++;
+            if (compteurNourriture >= 2) {
+                devenirAmi();
+            }
+        } else {
+            compteurNourriture = 0;
+        }
+    }
 
+    @Override
+    public void recevoirCoup() {
+        super.recevoirCoup();
+        compteurNourriture = 0;
     }
 }
