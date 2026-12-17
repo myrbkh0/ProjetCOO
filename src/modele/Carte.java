@@ -32,18 +32,27 @@ public class Carte {
     }
 
     public Case getCase(int x, int y){
+        if (x < 0 || x >= nbLignes || y < 0 || y >= nbColonnes) return null;
         return cases[x][y];
     }
 
     public Case caseVoisine(Case c, Direction d){
-        return null;
+        return getCase(c.getPositionX() + d.getdX(), c.getPositionY() + d.getdY());
     }
 
     public List<Case> getVoisines(Case c){
-        return null;
+        List<Case> cases = new ArrayList<>();
+        for (Direction d: Direction.values()) {
+            if (caseVoisine(c,d)!=null) cases.add(caseVoisine(c,d));
+        }
+        return cases;
     }
 
     public Case caseVideLaPlusProche(Case c){
+        for (Direction d: Direction.values()) {
+            Case v = caseVoisine(c,d);
+            if (v!=null && v.estLibre()) return v;
+        }
         return null;
     }
 
@@ -63,6 +72,14 @@ public class Carte {
             }
         }
         return null;
+    }
+
+    public boolean ajouterAnimal(int ligne, int colonne, Animal a) {
+        Case c = getCase(ligne, colonne);
+        if (c==null || !c.estLibre()) return false;
+        c.setAnimal(a);
+        animaux.add(a);
+        return true;
     }
 
     public List<Animal> getAnimaux() {

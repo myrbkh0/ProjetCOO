@@ -3,7 +3,7 @@ package modele;
 public class Foret extends Theme {
     private static Foret instance;
 
-    public Foret() {
+    private Foret() {
         super("Forêt");
     }
 

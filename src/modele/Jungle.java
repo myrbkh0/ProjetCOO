@@ -3,7 +3,7 @@ package modele;
 public class Jungle extends Theme {
     private static Jungle instance;
 
-    public Jungle() {
+    private Jungle() {
         super("Jungle");
     }
 
