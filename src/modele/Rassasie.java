@@ -8,7 +8,7 @@ public class Rassasie implements EtatAnimal {
     private static Rassasie instance;
     private static final Random hasard = new Random();
 
-    private Rassasie(){};
+    private Rassasie(){}
 
     public static Rassasie getInstance() {
         if (instance==null) instance = new Rassasie();

@@ -8,7 +8,7 @@ public class Affame implements EtatAnimal {
     private static Affame instance;
     private static final Random hasard = new Random();
 
-    private Affame(){};
+    private Affame(){}
 
     public static Affame getInstance(){
         if (instance == null) instance = new Affame();
