@@ -1,10 +1,6 @@
 package modele;
 
-import java.util.List;
-import java.util.Random;
-
 public class SansPeur implements EtatAnimal{
-    private static final Random hasard = new Random();
     private final int toursRestants;
 
     public SansPeur(int nbTours){
@@ -12,13 +8,7 @@ public class SansPeur implements EtatAnimal{
     }
     @Override
     public void jouerTour(Animal a, Carte carte, Personnage p) {
-        Case ici = carte.caseDe(a);
-        List<Case> libres = carte.getVoisinesLibres(ici);
-        if(!libres.isEmpty()) {
-            Case dest = libres.get(hasard.nextInt(libres.size()));
-            ici.setAnimal(null);
-            dest.setAnimal(a);
-        }
+        deplacerAuHasard(a, carte);
 
         if (toursRestants <= 1) {
             a.setEtat(Affame.getInstance());
