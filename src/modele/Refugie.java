@@ -9,9 +9,17 @@ public class Refugie implements EtatAnimal{
         this.etatP=etatP;
     }
     @Override
-    public void jouerTour(Animal a, Carte carte, Personnage p){
-
+    public void jouerTour(Animal a, Carte carte, Personnage p) {
+        Case ici = carte.caseDe(a);
+        if (carte.getDangersP(ici, rayon_d).isEmpty()) {
+            a.setEtat(etatP);
+        }
     }
 
-
+    @Override
+    public Couleur getCouleur() {
+        return percher ? Couleur.VERT : Couleur.JAUNE;
+    }
 }
+
+

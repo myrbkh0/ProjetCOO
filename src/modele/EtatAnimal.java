@@ -5,7 +5,8 @@ import java.util.Random;
 
 public interface EtatAnimal {
     Random HASARD = new Random();
-
+    int RAYON_DANGER = 3;
+    int rayon_d=3; //rayon du danger
     void jouerTour(Animal a,Carte carte, Personnage p);
     Couleur getCouleur();
 
