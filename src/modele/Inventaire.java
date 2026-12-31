@@ -4,25 +4,25 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Inventaire {
-    private List<Nourriture> nourritures;
+    private List<Objet> objets;
 
     public Inventaire() {
-        nourritures = new ArrayList<>();
+        objets = new ArrayList<>();
     }
 
-    public void ajouter(Nourriture n) {
-        nourritures.add(n);
+    public void ajouter(Objet o) {
+        objets.add(o);
     }
 
-    public Nourriture retirer(int index) {
-        return nourritures.remove(index);
+    public Objet retirer(int index) {
+        return objets.remove(index);
     }
 
     public boolean estVide() {
-        return nourritures.isEmpty();
+        return objets.isEmpty();
     }
 
-    public List<Nourriture> getContenu() {
-        return nourritures;
+    public List<Objet> getContenu() {
+        return objets;
     }
 }

@@ -1,12 +1,11 @@
 package modele;
 
-public abstract class Nourriture {
-    private final char symbole;
+public abstract class Nourriture extends Objet {
     protected Nourriture(char s){
-        this.symbole = s;
+        super(s);
     }
 
-    public char getSymbole() {
-        return symbole;
+    public EtatAnimal getEtatApresRepas() {
+        return null; // null veut dire pas d'effet special animal devient rassasié
     }
 }

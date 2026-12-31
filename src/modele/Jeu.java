@@ -31,6 +31,9 @@ public class Jeu {
                 } else if (pourcentage < 15.3) {
                     char[] symbolesAnimal = carte.getTheme().getSymbolesAnimal();
                     carte.placer(i, j, symbolesAnimal[r.nextInt(symbolesAnimal.length)]);
+                } else if (pourcentage < 15.5) {
+                    char[] symbolesPierres = {'2', '3'};
+                    carte.placer(i, j, symbolesPierres[r.nextInt(symbolesPierres.length)]);
                 }
             }
         }
@@ -95,9 +98,9 @@ public class Jeu {
     }
 
     public boolean ramasser(Case c) {
-        if (c==null || c.getNourriture() == null) return false;
-        personnage.getInventaire().ajouter(c.getNourriture());
-        c.setNourriture(null);
+        if (c==null || c.getObjet() == null) return false;
+        personnage.getInventaire().ajouter(c.getObjet());
+        c.setObjet(null);
         faireJouerAnimaux();
         return true;
     }
@@ -107,7 +110,7 @@ public class Jeu {
         if (cible == null || personnage.getInventaire().estVide()) {
             return false;
         }
-        cible.setNourriture(personnage.getInventaire().retirer(index));
+        cible.setObjet(personnage.getInventaire().retirer(index));
         faireJouerAnimaux();
         return true;
     }
@@ -117,7 +120,8 @@ public class Jeu {
         if (cible == null || personnage.getInventaire().estVide() || !cible.estLibre()) {
             return false;
         }
-        cible.setNourriture(personnage.getInventaire().retirer(index));
+        if (!(personnage.getInventaire().getContenu().get(index) instanceof Nourriture)) return false;
+        cible.setObjet(personnage.getInventaire().retirer(index));
         faireJouerAnimaux();
         return true;
     }
@@ -140,7 +144,7 @@ public class Jeu {
     public List<Case> getObjetsVoisins(){
         List<Case> voisins = new ArrayList<>();
         for (Case c : carte.getVoisines(carte.caseDuPersonnage())){
-            if (c.getNourriture()!=null) voisins.add(c);
+            if (c.getObjet()!=null) voisins.add(c);
         }
         return voisins;
     }

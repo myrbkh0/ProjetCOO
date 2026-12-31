@@ -26,6 +26,7 @@ public class Jungle extends Theme {
         return switch (symbole) {
             case '(' -> new Banane();
             case 'C' -> new Champignon();
+            case 'h' -> new ChampignonHallucinogene();
             default -> null;
         };
     }
@@ -45,7 +46,7 @@ public class Jungle extends Theme {
 
     @Override
     public char[] getSymbolesNourriture() {
-        return new char[]{'(','C'};
+        return new char[]{'(','C','h'};
     }
 
     @Override

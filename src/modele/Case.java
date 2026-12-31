@@ -5,8 +5,9 @@ public class Case {
     private int positionY;
     private Decor decor = null;
     private Personnage personnage = null;
-    private Nourriture nourriture = null;
+    private Objet objet = null;
     private Animal animal = null;
+    private Predateur predateur = null;
 
     public Case(int ligne, int colonne){
         this.positionX = ligne;
@@ -29,12 +30,12 @@ public class Case {
         this.decor = decor;
     }
 
-    public Nourriture getNourriture() {
-        return nourriture;
+    public Objet getObjet() {
+        return objet;
     }
 
-    public void setNourriture(Nourriture nourriture) {
-        this.nourriture = nourriture;
+    public void setObjet(Objet objet) {
+        this.objet = objet;
     }
 
     public Personnage getPersonnage() {
@@ -53,7 +54,19 @@ public class Case {
         this.animal = animal;
     }
 
+    public Predateur getPredateur() {
+        return predateur;
+    }
+
+    public void setPredateur(Predateur predateur) {
+        this.predateur = predateur;
+    }
+
     public boolean estLibre(){
-        return nourriture == null && personnage == null && animal == null && decor == null;
+        return objet == null && personnage == null && animal == null && decor == null && predateur == null;
+    }
+
+    public boolean estRefuge(){
+        return decor != null && animal == null;
     }
 }
