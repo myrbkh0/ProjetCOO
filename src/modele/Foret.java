@@ -26,6 +26,7 @@ public class Foret extends Theme {
         return switch (symbole) {
             case 'G' -> new Gland();
             case 'C' -> new Champignon();
+            case 'M' -> new ChampignonVeneneux();
             default -> null;
         };
     }
@@ -45,7 +46,7 @@ public class Foret extends Theme {
 
     @Override
     public char[] getSymbolesNourriture() {
-        return new char[]{'C','G'};
+        return new char[]{'C','G','M'};
     }
 
     @Override

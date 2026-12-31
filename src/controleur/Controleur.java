@@ -68,7 +68,7 @@ public class Controleur {
                 } else {
                     List<String> libelles = new ArrayList<>();
                     for (Case c : voisins) {
-                        libelles.add(String.valueOf(c.getNourriture().getSymbole()));
+                        libelles.add(String.valueOf(c.getObjet().getSymbole()));
                     }
                     int index = ihm.demanderChoix(libelles);
                     reussi = jeu.ramasser(voisins.get(index));
@@ -76,13 +76,13 @@ public class Controleur {
                 break;
             }
             case 3: {
-                List<Nourriture> inventaire = jeu.getPersonnage().getInventaire().getContenu();
+                List<Objet> inventaire = jeu.getPersonnage().getInventaire().getContenu();
                 if (inventaire.isEmpty()) {
                     reussi = false;
                 } else {
                     List<String> libelles = new ArrayList<>();
-                    for (Nourriture n : inventaire) {
-                        libelles.add(String.valueOf(n.getSymbole()));
+                    for (Objet o : inventaire) {
+                        libelles.add(String.valueOf(o.getSymbole()));
                     }
                     int index = ihm.demanderChoix(libelles);
                     reussi = jeu.poser(index);
@@ -107,13 +107,13 @@ public class Controleur {
                 reussi = false; // Protéger un animal : itération 2
                 break;
             case 6: {
-                List<Nourriture> inventaire = jeu.getPersonnage().getInventaire().getContenu();
+                List<Objet> inventaire = jeu.getPersonnage().getInventaire().getContenu();
                 if (inventaire.isEmpty()) {
                     reussi = false;
                 } else {
                     List<String> libelles = new ArrayList<>();
-                    for (Nourriture n : inventaire) {
-                        libelles.add(String.valueOf(n.getSymbole()));
+                    for (Objet o : inventaire) {
+                        libelles.add(String.valueOf(o.getSymbole()));
                     }
                     int index = ihm.demanderChoix(libelles);
                     Direction d = ihm.demanderDirection();

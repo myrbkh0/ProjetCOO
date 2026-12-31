@@ -1,12 +1,9 @@
 package modele;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 public class Affame implements EtatAnimal {
     private static Affame instance;
-    private static final Random hasard = new Random();
 
     private Affame(){}
 
@@ -22,8 +19,8 @@ public class Affame implements EtatAnimal {
 
         Case cible = a.getStrategie().choisirNourriture(voisines);
         if (cible != null) {
-            Nourriture n = cible.getNourriture();
-            cible.setNourriture(null);
+            Nourriture n = (Nourriture) cible.getObjet();
+            cible.setObjet(null);
             ici.setAnimal(null);
             cible.setAnimal(a);
             boolean proche = carte.getVoisines(cible).contains(carte.caseDuPersonnage());
@@ -31,17 +28,7 @@ public class Affame implements EtatAnimal {
             return;
         }
 
-        List<Case> libres = new ArrayList<>();
-        for (Case c : voisines) {
-            if (c.estLibre()) {
-                libres.add(c);
-            }
-        }
-        if (!libres.isEmpty()) {
-            Case dest = libres.get(hasard.nextInt(libres.size()));
-            ici.setAnimal(null);
-            dest.setAnimal(a);
-        }
+        deplacerAuHasard(a, carte);
     }
 
     @Override

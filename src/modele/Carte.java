@@ -48,6 +48,16 @@ public class Carte {
         return cases;
     }
 
+    public List<Case> getVoisinesLibres(Case ici){
+        List<Case> libres = new ArrayList<>();
+        for (Case c : this.getVoisines(ici)) {
+            if (c.estLibre()) {
+                libres.add(c);
+            }
+        }
+        return libres;
+    }
+
     public Case caseVideLaPlusProche(Case c){
         for (Direction d: Direction.values()) {
             Case v = caseVoisine(c,d);
@@ -85,11 +95,18 @@ public class Carte {
     public void placer(int ligne, int colonne, char symbole){
         Case c = getCase(ligne, colonne);
         if (c==null) return;
+        Objet pierrePrecieuse = null;
+        if (symbole == '2') {
+            pierrePrecieuse = new PierrePrecieuse(2);
+        } else if (symbole == '3') {
+            pierrePrecieuse = new PierrePrecieuse(3);
+        }
         Decor decor = theme.creerDecor(symbole);
-        Nourriture nourriture = theme.creerNourriture(symbole);
+        Objet nourriture = theme.creerNourriture(symbole);
         Animal animal = theme.creerAnimal(symbole);
         if (decor != null) c.setDecor(decor);
-        else if (nourriture != null) c.setNourriture(nourriture);
+        else if (pierrePrecieuse != null) c.setObjet(pierrePrecieuse);
+        else if (nourriture != null) c.setObjet(nourriture);
         else if (animal != null && c.estLibre()) {
             c.setAnimal(animal);
             animaux.add(animal);

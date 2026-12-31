@@ -72,7 +72,7 @@ public class Ihm {
             Animal a = c.getAnimal();
             return a.getCouleur().getCode() + a.getSymbole() + Couleur.RESET.getCode();
         }
-        if (c.getNourriture() != null) return String.valueOf(c.getNourriture().getSymbole());
+        if (c.getObjet() != null) return String.valueOf(c.getObjet().getSymbole());
         if (c.getDecor() != null) return String.valueOf(c.getDecor().getSymbole());
         return " ";
     }
