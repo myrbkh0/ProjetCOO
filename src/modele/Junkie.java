@@ -37,8 +37,8 @@ public class Junkie implements EtatAnimal {
         }
     }
 
-    /*@Override
+    @Override
     public Couleur getCouleur() {
         return Couleur.ROUGE;
-    }*/
+    }
 }
