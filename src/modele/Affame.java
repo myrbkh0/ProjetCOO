@@ -22,8 +22,8 @@ public class Affame implements EtatAnimal {
 
         Case cible = a.getStrategie().choisirNourriture(voisines);
         if (cible != null) {
-            Nourriture n = cible.getNourriture();
-            cible.setNourriture(null);
+            Nourriture n = (Nourriture) cible.getObjet();
+            cible.setObjet(null);
             ici.setAnimal(null);
             cible.setAnimal(a);
             boolean proche = carte.getVoisines(cible).contains(carte.caseDuPersonnage());
