@@ -11,3 +11,4 @@ public abstract class Predateur {
     protected Predateur(char symbole) {
         this.symbole = symbole;
     }
+}

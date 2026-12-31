@@ -24,7 +24,12 @@ public abstract class Animal{
     }
 
     public void manger(Nourriture n, boolean procheDuPersonnage){
-        setEtat(Rassasie.getInstance());
+        EtatAnimal effet = n.getEtatApresRepas();  //c'est la nourriture qui dicte l'état
+        if (effet != null) {
+            setEtat(effet);
+        } else {
+            setEtat(Rassasie.getInstance());
+        }
         toursRassasie = 0;
         gererAmitie(procheDuPersonnage);
     }

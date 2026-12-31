@@ -1,9 +1,9 @@
 package modele;
 
-public class ChampignonVeneneux extends Nourriture{
+public class ChampignonVeneneux extends Champignon{
 
     public ChampignonVeneneux() {
-        super('M');
+        super('V');
     }
 
     @Override

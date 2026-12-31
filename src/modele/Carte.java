@@ -84,6 +84,39 @@ public class Carte {
         return null;
     }
 
+    public Case caseDu(Predateur predateur){
+        for (int i = 0; i < nbLignes; i++) {
+            for (int j = 0; j < nbColonnes; j++) {
+                if (this.cases[i][j].getPredateur() == predateur) return this.cases[i][j];
+            }
+        }return null;
+    }
+
+    //on veut les case jusqu'à 3 de distance (dans le sujet on nous dit si à moins de 4 cases...)
+    public List<Case> getCasesAutour(Case la, int r) {
+        List<Case> autour = new ArrayList<>();
+        autour.add(la);
+        for (int i = 0; i < r; i++) {
+            int t = autour.size(); //garer la taille car la liste grandit pendant le parcourt
+            for (int j = 0; j < t; j++) {
+                for (Case v : getVoisines(autour.get(j))) {
+                    if (!autour.contains(v)) { //pour éviter d'avoir deux fois la même case
+                        autour.add(v);
+                    }
+                }
+            }
+        }
+        return autour;
+    }
+
+    public List<Predateur> getDangersP(Case la, int r) {
+        List<Predateur> danger = new ArrayList<>();
+        for (Case c : getCasesAutour(la, r)) {
+            if (c.getPredateur() != null) danger.add(c.getPredateur()); //si ça vaut null alors pas de prédateurs si ça vaut pas null alors prédateur
+        }                                         //on demande à c quel prédateur c'est et on l'ajoute à la fin de la liste danger
+        return danger;
+    }
+
     public List<Animal> getAnimaux() {
         return animaux;
     }

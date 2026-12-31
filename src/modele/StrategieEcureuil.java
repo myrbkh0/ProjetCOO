@@ -17,4 +17,28 @@ public class StrategieEcureuil implements StrategieAlimentation {
         }
         return null;
     }
+    @Override
+    public Case choisirRefuge(List<Case> cases) {
+        for (Case c : cases) {
+            if (c.getDecor() instanceof Arbre && c.estRefuge() && c.getPredateur() == null) {  //arbre et pas de prédateur dessus(hibou peut aller dans arbre)
+                return c;
+            }
+        }
+        for (Case c : cases) {
+            if (c.getDecor() instanceof Buisson && c.estRefuge() && c.getPredateur() == null) {
+                return c;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public boolean mangeAvantDeFuir() {
+        return true;
+    }
+
+    @Override
+    public boolean vaDansLaPoche() {
+        return true;
+    }
 }
